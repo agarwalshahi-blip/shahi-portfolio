@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shahi Garg | Developer Portfolio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #111318;
+        color: #f5f3ff;
+        font:
+          16px Arial,
+          sans-serif;
+        min-height: 100vh;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 75% 45%,
+          #171f2855,
+          transparent 55%
+        );
+        pointer-events: none;
+      }
+      header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px 6%;
+        max-width: 1500px;
+        margin: auto;
+      }
+      .logo {
+        font: bold 30px Georgia;
+        color: white;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: #e4e1ef;
+        text-decoration: none;
+        font-size: 14px;
+        padding: 10px 0;
+        position: relative;
+      }
+      nav a.active:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #aac2de;
+        box-shadow: 0 0 12px 3px #8bb1de;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 30px;
+        padding: 13px 24px;
+        background: linear-gradient(#c6d1de, #8aaad0);
+        color: #10161d;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .outline {
+        background: transparent;
+        border: 1px solid #aaa4c1;
+        color: #fff;
+      }
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 1300px;
+        margin: auto;
+        padding: 65px 6% 120px;
+        min-height: calc(100vh - 90px);
+        animation: appear 0.5s ease;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 65px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: bold;
+        color: #e2d9f4;
+      }
+      h1 {
+        font:
+          bold clamp(46px, 6vw, 85px)/0.99 Georgia,
+          serif;
+        margin: 18px 0 24px;
+        letter-spacing: -2px;
+      }
+      h1 em {
+        color: #a5bbd5;
+        font-weight: normal;
+      }
+      p {
+        color: #c7c5d5;
+        line-height: 1.65;
+        max-width: 490px;
+      }
+      h2,
+      h3 {
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      .glass {
+        background: linear-gradient(135deg, #171b32, #0b1020 65%, #1d262f);
+        border: 1px solid #353252;
+        border-radius: 17px;
+        box-shadow:
+          inset 0 0 22px #7972d014,
+          0 8px 30px #0004;
+        padding: 23px;
+        transition: 0.25s;
+      }
+      .glass:hover {
+        border-color: #98b3d3;
+        box-shadow: 0 0 25px #86afde33;
+        transform: translateY(-3px);
+      }
+      .stack {
+        display: grid;
+        gap: 20px;
+      }
+      .info {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .symbol {
+        font-size: 32px;
+        color: #a9c1de;
+        min-width: 45px;
+      }
+      .small {
+        font-size: 14px;
+        color: #c7c5d5;
+        line-height: 1.5;
+      }
+      .hero h1 {
+        font-family: Arial, sans-serif;
+        font-size: clamp(52px, 6.5vw, 92px);
+        letter-spacing: -4px;
+      }
+      .hero h1 span {
+        background: linear-gradient(110deg, #b4c7de, #7fa2ca);
+        background-clip: text;
+        color: transparent;
+      }
+      .hero h2 {
+        font-size: 22px;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #37344d;
+        background: #171a2b;
+        border-radius: 30px;
+        padding: 8px 15px;
+        font-size: 13px;
+      }
+      .art {
+        height: 390px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      .ribbon {
+        width: 78%;
+        height: 75%;
+        position: absolute;
+        filter: drop-shadow(0 0 24px #7ba8de66);
+        animation: float 6s ease-in-out infinite;
+      }
+      .code {
+        position: absolute;
+        right: 0;
+        bottom: 20px;
+        width: 64%;
+        padding: 20px;
+        background: linear-gradient(135deg, #181b35ee, #101324ee);
+        border: 1px solid #6c7f96;
+        border-radius: 17px;
+        box-shadow: 0 0 28px #84adde44;
+        transform: rotate(-2deg);
+        font: 13px/1.8 monospace;
+        color: #e1d6ff;
+      }
+      .dots {
+        color: #abc2de;
+        letter-spacing: 5px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 40px;
+        text-align: center;
+        gap: 12px;
+      }
+      .stats div + div {
+        border-left: 1px solid #343b43;
+      }
+      .stats strong {
+        font-size: 25px;
+        display: block;
+      }
+      .stats span {
+        font-size: 12px;
+        color: #c7c5d5;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .skill {
+        text-align: center;
+        padding: 22px 8px;
+      }
+      .skill img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        margin-bottom: 12px;
+      }
+      .skill b {
+        display: block;
+        font-size: 13px;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+      .project {
+        cursor: pointer;
+        text-align: left;
+        color: inherit;
+        font: inherit;
+      }
+      .project p {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tags span {
+        font-size: 11px;
+        padding: 5px 9px;
+        border: 1px solid #353c45;
+        border-radius: 20px;
+        background: #111527;
+      }
+      .timeline {
+        border-left: 2px solid #8dabce;
+        padding-left: 26px;
+        display: grid;
+        gap: 20px;
+      }
+      .timeline article {
+        position: relative;
+      }
+      .timeline article:before {
+        content: "";
+        position: absolute;
+        left: -34px;
+        top: 28px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #a8c1de;
+        box-shadow: 0 0 12px #9cbade;
+      }
+      .timeline ul {
+        padding-left: 18px;
+        color: #d0cddd;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .date {
+        font-size: 12px;
+        color: #b1c4da;
+      }
+      .form {
+        display: grid;
+        gap: 16px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        background: #101526;
+        border: 1px solid #363d46;
+        border-radius: 12px;
+        padding: 16px;
+        color: white;
+        font: inherit;
+      }
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+      input:focus,
+      textarea:focus {
+        outline: 1px solid #9cbade;
+      }
+      .waves {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 180px;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.85;
+      }
+      .social {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+      }
+      .social a {
+        color: #c4d0de;
+        text-decoration: none;
+      }
+      .status {
+        font-size: 13px;
+        color: #aac2de;
+      }
+      dialog {
+        background: #111629;
+        color: #fff;
+        border: 1px solid #7e98b6;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 500px;
+        width: 90%;
+      }
+      dialog::backdrop {
+        background: #000b;
+        backdrop-filter: blur(6px);
+      }
+      .close {
+        float: right;
+        background: none;
+        border: 0;
+        color: white;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-12px) rotate(3deg);
+        }
+      }
+      @media (max-width: 850px) {
+        header {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          gap: 18px;
+          justify-content: center;
+        }
+        .split {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .page {
+          padding-top: 35px;
+        }
+        .art {
+          height: 320px;
+        }
+        .skills {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stats div + div {
+          border: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .skills {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .code {
+          width: 85%;
+          font-size: 11px;
+        }
+        .art {
+          height: 260px;
+        }
+        nav {
+          gap: 12px;
+        }
+        nav a {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .social {
+        flex-wrap: wrap;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .project:focus-visible,
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #8da4be;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home">SG.</a>
+      <nav id="nav"></nav>
+      <a class="btn outline" href="#contact">Let's Connect ↗</a>
+    </header>
+    <main id="app"></main>
+    <svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="w">
+          <stop stop-color="#8bb1de" />
+          <stop offset=".45" stop-color="#193c8d" stop-opacity=".15" />
+          <stop offset="1" stop-color="#7daade" />
+        </linearGradient>
+        <filter id="gl"><feGaussianBlur stdDeviation="7" /></filter>
+      </defs>
+      <path
+        d="M-20 70 Q100 30 230 130 T520 145 T850 140 T1120 120 T1460 30 V180 H0Z"
+        fill="url(#w)"
+        opacity=".18"
+      />
+      <g fill="none" stroke="url(#w)">
+        <path
+          d="M-20 70 Q100 30 230 130 T520 145 T850 140 T1120 120 T1460 30"
+          stroke-width="12"
+          filter="url(#gl)"
+        />
+        <path
+          d="M-20 70 Q100 30 230 130 T520 145 T850 140 T1120 120 T1460 30"
+          stroke-width="2"
+        />
+        <path
+          d="M-20 110 Q180 175 360 125 T720 150 T1050 100 T1460 75"
+          stroke-width="3"
+          opacity=".65"
+        />
+      </g>
+    </svg>
+    <dialog id="details">
+      <button
+        class="close"
+        aria-label="Close"
+        onclick="this.parentElement.close()"
+      >
+        ×
+      </button>
+      <div id="detailbody"></div>
+    </dialog>
+    <script>
+      const names = [
+        "Home",
+        "About",
+        "Skills",
+        "Projects",
+        "Experience",
+        "Contact",
+      ];
+      const nav = document.querySelector("#nav"),
+        app = document.querySelector("#app");
+      nav.innerHTML = names
+        .map((n) => `<a href="#${n.toLowerCase()}">${n}</a>`)
+        .join("");
+      const projects = [
+        [
+          "Personal Portfolio Website",
+          "A responsive portfolio showcasing my skills, projects and experience.",
+          ["HTML", "CSS", "JavaScript"],
+          "Responsive layouts, animations and career information.",
+          "https://github.com/agarwalshahi-blip/shahi-portfolio",
+        ],
+        [
+          "Student Management System",
+          "A C++ console application for managing student records.",
+          ["C++", "OOP", "File I/O"],
+          "Add, view, update and delete records with persistent storage, input validation, grade calculation and statistics.",
+          "https://github.com/agarwalshahi-blip/student-management-system",
+        ],
+        [
+          "DSA Practice Tracker",
+          "A Python CLI tool for tracking coding practice.",
+          ["Python", "JSON", "File Handling"],
+          "Organize practice problems by topic and track progress with persistent JSON storage.",
+          "https://github.com/agarwalshahi-blip/dsa-practice-tracker",
+        ],
+      ];
+      const tags = (a) =>
+        `<div class="tags">${a.map((t) => `<span>${t}</span>`).join("")}</div>`;
+      const intro = (label, title, desc) =>
+        `<div><div class="eyebrow">${label}</div><h1>${title}</h1><p>${desc}</p></div>`;
+      const info = (icon, title, desc) =>
+        `<div class="glass info"><span class="symbol">${icon}</span><div><h3>${title}</h3><div class="small">${desc}</div></div></div>`;
+      const ribbon = `<svg class="ribbon" viewBox="0 0 400 330"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17224b"/><stop offset=".22" stop-color="#72b8ff"/><stop offset=".38" stop-color="#1c2837"/><stop offset=".55" stop-color="#98b8de"/><stop offset=".72" stop-color="#354a62"/><stop offset="1" stop-color="#6b9dff"/></linearGradient></defs><ellipse cx="200" cy="165" rx="185" ry="105" transform="rotate(-35 200 165)" fill="none" stroke="#7b98bb" opacity=".4"/><path d="M95 250 C-10 180 130 35 240 38 C370 40 365 150 240 210 C130 270 65 305 95 250 C120 205 305 170 310 95" fill="none" stroke="url(#r)" stroke-width="55" stroke-linecap="round"/><path d="M75 240 C10 160 145 22 245 20 C355 20 390 145 250 225" fill="none" stroke="#b2c6de" stroke-width="2" opacity=".8"/></svg>`;
+      const pages = {
+        home: () =>
+          `<section class="page hero"><div class="split"><div><span class="pill">&lt;/&gt; &nbsp; Full-Stack Developer</span><h1>Shahi <span>Garg.</span></h1><h2>Developer · Designer · Problem Solver</h2><p>A BCA student passionate about building scalable, user-centric and impactful digital solutions.</p><div class="actions"><a class="btn" href="#projects">Explore My Work ↗</a><a class="btn outline" href="#about">Know Me Better</a><a class="btn outline" href="Shahi_Garg_CV.pdf" download>Download CV ↓</a></div></div><div class="art">${ribbon}<div class="code"><div class="dots">● ● ●</div><pre>const developer = {\n  name: "Shahi Garg",\n  role: "Full-Stack Developer",\n  passion: "Build & Create"\n};</pre></div></div></div><div class="glass stats"><div><strong>3</strong><span>Featured Projects</span></div><div><strong>1</strong><span>Training Experience</span></div><div><strong>2</strong><span>Academic Programs</span></div><div><strong>∞</strong><span>Continuous Learning</span></div></div></section>`,
+        about: () =>
+          `<section class="page split">${intro("ABOUT ME", "Know<br><em>Me Better.</em>", "I’m Shahi Garg, a BCA student at IIS (Deemed to be) University, Jaipur, with a strong interest in Full-Stack Development and creating real-world, user-friendly web solutions.")}<div class="stack">${info("◇", "BCA Student", "IIS (Deemed to be) University, Jaipur")}${info("&lt;/&gt;", "Aspiration", "Full-Stack Developer")}${info("✧", "Interest", "Digital Marketing, SEO & Content Creation")}</div></section>`,
+        skills: () =>
+          `<section class="page split">${intro("MY SKILLS", "Tech Stack<br><em>& Tools.</em>", "Tools and technologies I use to build, design and develop efficient web solutions.")}<div class="skills">${[
+            ["React.js", "react"],
+            ["JavaScript", "javascript"],
+            ["HTML", "html5"],
+            ["CSS", "css3"],
+            ["Tailwind CSS", "tailwindcss"],
+            ["Python", "python"],
+            ["C", "c"],
+            ["C++", "cplusplus"],
+            ["Java", "java"],
+            ["SQL", "azuresqldatabase"],
+            ["MySQL", "mysql"],
+          ]
+            .map(
+              ([n, i]) =>
+                `<div class="glass skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${i}/${i}-original.svg" alt="" onerror="this.style.display='none'"><b>${n}</b></div>`,
+            )
+            .join("")}</div></section>`,
+        projects: () =>
+          `<section class="page split">${intro("MY PROJECTS", "Selected<br><em>Works.</em>", "A showcase of projects that reflect my skills, problem-solving and passion for development. Select a project to explore its details.")}<div class="projects">${projects.map((p, i) => `<button class="glass project" onclick="showProject(${i})"><span class="symbol">${["▱", "▣", "♧", "▥"][i]}</span><h3>${p[0]} ↗</h3><p>${p[1]}</p>${tags(p[2])}</button>`).join("")}</div></section>`,
+        experience: () =>
+          `<section class="page split">${intro("MY JOURNEY", "Experience &<br><em>Education.</em>", "My training and academic journey have strengthened my development skills and practical understanding.")}<div class="timeline"><article class="glass"><div class="date">Jun 2026</div><h3>Full-Stack Developer Trainee</h3><div class="small">IMG Global Infotech Private Limited, Jaipur</div><ul><li>Developed responsive interfaces using React.</li><li>Practiced Hooks, Context API and Formik.</li><li>Practiced API integration and component-based development.</li></ul></article><article class="glass"><h3>Education</h3><p>BCA — IIS (Deemed to be) University, Jaipur<br><span class="date">2024 – 2027</span></p><p>Diploma in Data Analytics<br><span class="date">2025 – 2026</span></p></article></div></section>`,
+        contact: () =>
+          `<section class="page split"><div>${intro("GET IN TOUCH", "Let’s<br><em>Connect.</em>", "Have a project, opportunity or just want to say hi? I’d love to hear from you.")}<div class="social"><a class="glass" href="mailto:agarwalshahi@gmail.com">✉ Email me</a><a class="glass" href="https://github.com/agarwalshahi-blip" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="glass" href="https://www.linkedin.com/in/shahi-garg-001b94451/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div><form class="form" id="contactform"><input name="name" placeholder="Your Name" aria-label="Your name" required><input name="email" type="email" placeholder="Your Email" aria-label="Your email" required><textarea name="message" placeholder="Your Message" aria-label="Your message" required></textarea><button class="btn">Send Message ↗</button><div class="status" id="status">Opens your email application. Direct sending will be added later.</div></form></section>`,
+      };
+      function showProject(i) {
+        let p = projects[i];
+        document.querySelector("#detailbody").innerHTML =
+          `<h2>${p[0]}</h2><p>${p[1]}</p><p>${p[3]}</p>${tags(p[2])}<div class="actions"><a class="btn" href="${p[4]}" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a></div>`;
+        document.querySelector("#details").showModal();
+      }
+      function render() {
+        let key = location.hash.slice(1).toLowerCase();
+        if (!pages[key]) key = "home";
+        app.innerHTML = pages[key]();
+        nav.querySelectorAll("a").forEach((a) => {
+          let active = a.hash === "#" + key;
+          a.classList.toggle("active", active);
+          if (active) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        window.scrollTo(0, 0);
+        let f = document.querySelector("#contactform");
+        if (f)
+          f.onsubmit = (e) => {
+            e.preventDefault();
+            let d = new FormData(f);
+            location.href =
+              "mailto:agarwalshahi@gmail.com?subject=" +
+              encodeURIComponent("Portfolio inquiry from " + d.get("name")) +
+              "&body=" +
+              encodeURIComponent(d.get("email") + "\n\n" + d.get("message"));
+            document.querySelector("#status").textContent =
+              "Complete sending in your email application.";
+          };
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>
